@@ -45,6 +45,7 @@ python3 -m http.server 8765
 
 - **完全匿名**：Playwright 全新 browser context，不加载任何 cookie / localStorage / 用户 profile，不登录小红书账号
 - **低频防风控**：串行处理，每条间隔 3 秒，每批 60 条，连续失败 10 次自动中止
+- **第一批只抓职场**：`TARGET_TAG=职场`，仅抓职场 1,036 条的销量；学习/其他标签暂缓（商品数据仍全部保留在网站）
 - **自动 CI**：抓到数据后自动建分支 → 提 PR → CI 校验 → 合并到 main
 
 ### 使用国内 IP 代理（可选）
