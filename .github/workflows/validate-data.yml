@@ -1,0 +1,80 @@
+name: Validate Data
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/**'
+      - 'app.js'
+      - 'index.html'
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    name: 校验数据完整性
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 校验 products.json
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          with open('data/products.json', encoding='utf-8') as f:
+              data = json.load(f)
+          assert isinstance(data, list), "products.json 必须是数组"
+          assert len(data) > 0, "products.json 不能为空"
+          required = {'no', 'name', 'url', 'tag'}
+          for i, item in enumerate(data):
+              missing = required - set(item.keys())
+              assert not missing, f"第 {i} 条缺少字段: {missing}"
+              assert item['tag'] in ('学习', '职场', '其他'), f"第 {i} 条标签非法: {item['tag']}"
+              assert item['url'].startswith('http'), f"第 {i} 条 URL 非法"
+          from collections import Counter
+          cnt = Counter(x['tag'] for x in data)
+          print(f"✅ products.json 校验通过: {len(data)} 条")
+          print(f"   标签分布: {dict(cnt)}")
+          PY
+
+      - name: 校验 sold.json
+        run: |
+          python3 - <<'PY'
+          import json, sys, os
+          if not os.path.exists('data/sold.json'):
+              print("⚠️ sold.json 不存在，跳过")
+              sys.exit(0)
+          with open('data/sold.json', encoding='utf-8') as f:
+              data = json.load(f)
+          assert isinstance(data, dict), "sold.json 必须是对象"
+          valid = 0
+          for k, v in data.items():
+              assert isinstance(v, dict), f"记录 {k} 格式错误"
+              s = v.get('sold')
+              assert s is None or (isinstance(s, (int, float)) and s >= 0), f"记录 {k} 销量非法: {s}"
+              if isinstance(s, (int, float)) and s > 0:
+                  valid += 1
+          print(f"✅ sold.json 校验通过: {len(data)} 条记录, {valid} 条有销量")
+          PY
+
+      - name: 校验网站文件引用
+        run: |
+          python3 - <<'PY'
+          import os, re
+          html = open('index.html', encoding='utf-8').read()
+          for ref in re.findall(r'(?:src|href)="([^"]+)"', html):
+              if ref.startswith('http') or ref.startswith('#'):
+                  continue
+              assert os.path.exists(ref), f"HTML 引用文件不存在: {ref}"
+          print("✅ 网站文件引用校验通过")
+          PY
+
+      - name: 校验通过
+        run: echo "🎉 全部数据校验通过"
