@@ -24,7 +24,8 @@ while true; do
   fi
   # 兜底：如果 sold.json 已抓满，也视为完成
   COUNT=$(python3 -c "import json; print(len(json.load(open('data/sold.json'))))" 2>/dev/null || echo 0)
-  echo "   抓取中: $COUNT / 6554 ($(date +%H:%M:%S))"
+  TOTAL=$(python3 -c "import json; print(len(json.load(open('data/products.json'))))" 2>/dev/null || echo 4185)
+  echo "   抓取中: $COUNT / $TOTAL ($(date +%H:%M:%S))"
   sleep 120
 done
 
