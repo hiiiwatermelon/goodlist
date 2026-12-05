@@ -1,9 +1,13 @@
 # 临时抓取文件
 data/.scrape_*.json
 
+# 原始全量数据备份（含已过滤的 K12 内容）
+data/products_full_backup.json
+
 # Python 缓存
 __pycache__/
 *.pyc
 
 # 系统文件
 .DS_Store
+.workbuddy/
