@@ -76,8 +76,11 @@ async function main() {
     sold = {};
   }
 
-  const todo = products.filter((p) => !(String(p.no) in sold));
-  console.log(`[INFO] 商品总数 ${products.length}, 已有销量 ${Object.keys(sold).length}, 待抓 ${todo.length}`);
+  // 第一批只抓「职场」标签，其他标签暂缓
+  const TARGET_TAG = process.env.TARGET_TAG || "职场";
+  const candidates = products.filter((p) => p.tag === TARGET_TAG);
+  const todo = candidates.filter((p) => !(String(p.no) in sold));
+  console.log(`[INFO] 商品总数 ${products.length}, 目标标签「${TARGET_TAG}」${candidates.length} 条, 已有销量 ${Object.keys(sold).length}, 待抓 ${todo.length}`);
   console.log(`[INFO] 代理: ${PROXY_URL ? "已配置" : "直连(境外 IP)"}, 批次 ${BATCH_SIZE}, 间隔 ${DELAY_MS}ms`);
 
   if (todo.length === 0) {

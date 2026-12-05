@@ -35,9 +35,10 @@ jobs:
           npm install playwright
           npx playwright install chromium --with-deps
 
-      - name: 运行低频匿名抓取
+      - name: 运行低频匿名抓取（第一批：职场）
         env:
           XHS_PROXY: ${{ secrets.XHS_PROXY }}   # 可选：国内代理地址，留空则直连
+          TARGET_TAG: '职场'                     # 第一批只抓职场，其他标签暂缓
           BATCH_SIZE: '60'
           DELAY_MS: '3000'
         run: node scripts/gh_scrape.mjs
