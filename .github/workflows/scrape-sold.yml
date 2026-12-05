@@ -1,0 +1,101 @@
+name: Scrape Sold Counts
+
+# 低频匿名抓取小红书商品销量，自动走 PR + CI 合并流程。
+# 安全：全程匿名，不使用任何小红书登录态/cookie/profile。
+on:
+  schedule:
+    # 每 6 小时执行一次（UTC 时间），避开高峰期
+    - cron: '0 */6 * * *'
+  workflow_dispatch:  # 支持手动触发
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium --with-deps
+
+      - name: 运行低频匿名抓取
+        env:
+          XHS_PROXY: ${{ secrets.XHS_PROXY }}   # 可选：国内代理地址，留空则直连
+          BATCH_SIZE: '60'
+          DELAY_MS: '3000'
+        run: node scripts/gh_scrape.mjs
+
+      - name: 检查是否有新数据
+        id: check
+        run: |
+          if git diff --quiet data/sold.json; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "无数据变化，跳过提交"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "检测到数据变化"
+          fi
+
+      - name: 创建数据分支并提交
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          BRANCH="data/sold-auto-$(date +%Y%m%d-%H%M)"
+          echo "BRANCH=$BRANCH" >> $GITHUB_ENV
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/sold.json
+          git commit -m "data: 自动抓取销量快照 $(date +%Y-%m-%d\ %H:%M)"
+          git push origin "$BRANCH"
+
+      - name: 创建 PR
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COUNT=$(python3 -c "import json; print(len(json.load(open('data/sold.json'))))")
+          gh pr create \
+            --repo ${{ github.repository }} \
+            --base main --head "$BRANCH" \
+            --title "data: 自动抓取销量快照（$COUNT 条）" \
+            --body "GitHub Actions 定时任务的匿名低频抓取结果，共 $COUNT 条。抓取方式：匿名无登录态，Playwright 全新 context。CI 校验通过后合并。相关 Issue #1"
+
+      - name: 等待 CI 并自动合并
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_URL=$(gh pr view "$BRANCH" --repo ${{ github.repository }} --json url -q .url)
+          echo "等待 CI: $PR_URL"
+          for i in $(seq 1 20); do
+            STATUS=$(gh pr checks "$PR_URL" --repo ${{ github.repository }} 2>/dev/null || true)
+            if echo "$STATUS" | grep -q "fail"; then
+              echo "CI 失败，不合并"
+              exit 1
+            fi
+            if echo "$STATUS" | grep -q "pass"; then
+              echo "CI 通过，合并 PR"
+              gh pr merge "$PR_URL" --repo ${{ github.repository }} --squash --delete-branch
+              exit 0
+            fi
+            echo "等待 CI 完成 ($i/20)..."
+            sleep 30
+          done
+          echo "CI 等待超时，跳过合并"

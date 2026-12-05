@@ -1,0 +1,12 @@
+{
+  "name": "goodlist-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "匿名低频抓取小红书商品销量快照（GitHub Actions 用）",
+  "scripts": {
+    "scrape": "node scripts/gh_scrape.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
