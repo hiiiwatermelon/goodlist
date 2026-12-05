@@ -37,10 +37,23 @@
           <button class="clear-btn" id="clearBtn" title="清空搜索" hidden>✕</button>
         </div>
 
-        <div class="filters" id="filters">
-          <button class="filter-chip active" data-source="all">全部来源</button>
-          <button class="filter-chip" data-source="xhslink.com">短链接</button>
-          <button class="filter-chip" data-source="xiaohongshu.com">小红书直达</button>
+        <div class="filter-group">
+          <span class="filter-label">内容分类</span>
+          <div class="filters" id="tagFilters">
+            <button class="filter-chip active" data-tag="all">全部</button>
+            <button class="filter-chip" data-tag="学习">📚 学习</button>
+            <button class="filter-chip" data-tag="职场">💼 职场</button>
+            <button class="filter-chip" data-tag="其他">🔧 其他</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">链接来源</span>
+          <div class="filters" id="sourceFilters">
+            <button class="filter-chip active" data-source="all">全部来源</button>
+            <button class="filter-chip" data-source="xhslink.com">短链接</button>
+            <button class="filter-chip" data-source="xiaohongshu.com">小红书直达</button>
+          </div>
         </div>
       </div>
     </section>
@@ -54,8 +67,23 @@
             <select id="sortSelect">
               <option value="default">默认序号</option>
               <option value="name">名称 A→Z</option>
+              <option value="sold">销量 ↓（高到低）</option>
+              <option value="soldAsc">销量 ↑（低到高）</option>
             </select>
           </div>
+        </div>
+
+        <div class="ranking-panel" id="rankingPanel" hidden>
+          <div class="ranking-head">
+            <h3>🏆 销量排行榜</h3>
+            <span id="rankingNote">基于小红书商品页「已售」快照</span>
+          </div>
+          <div class="ranking-tabs" id="rankingTabs">
+            <button class="rank-tab active" data-rank-tag="学习">📚 学习</button>
+            <button class="rank-tab" data-rank-tag="职场">💼 职场</button>
+            <button class="rank-tab" data-rank-tag="其他">🔧 其他</button>
+          </div>
+          <ol class="ranking-list" id="rankingList"></ol>
         </div>
 
         <div class="grid" id="grid" aria-live="polite"></div>

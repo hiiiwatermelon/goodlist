@@ -1,0 +1,9 @@
+# 临时抓取文件
+data/.scrape_*.json
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
