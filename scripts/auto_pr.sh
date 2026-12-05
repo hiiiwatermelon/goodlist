@@ -3,6 +3,10 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+
+# 代理隧道不稳定，GitHub 操作走直连
+export HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= https_proxy= http_proxy= all_proxy=
+
 REPO="hiiiwatermelon/goodlist"
 BRANCH="data/sold-snapshot-$(date +%Y%m%d)"
 
