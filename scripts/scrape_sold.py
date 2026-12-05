@@ -65,7 +65,8 @@ async function worker(page) {
         else if (raw.includes("亿")) sold = Math.round(parseFloat(raw) * 100000000);
         else sold = parseInt(raw, 10) || null;
       }
-      results.push({ no: r.no, sold, title: txt.slice(0, 60) });
+      const cleanTitle = txt.slice(0, 60).replace(/[\\uD800-\\uDBFF](?![\\uDC00-\\uDFFF])|(?:[^\\uD800-\\uDBFF]|^)[\\uDC00-\\uDFFF]/g, "");
+      results.push({ no: r.no, sold, title: cleanTitle });
     } catch (e) {
       results.push({ no: r.no, sold: null, err: e.message.slice(0, 80) });
     }
@@ -101,7 +102,15 @@ def main():
     products = json.loads(DATA.read_text(encoding="utf-8"))
     sold = {}
     if SOLD.exists():
-        sold = json.loads(SOLD.read_text(encoding="utf-8"))
+        try:
+            sold = json.loads(SOLD.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            print(f"⚠️ sold.json 损坏，从 git 恢复: {e}", flush=True)
+            subprocess.run(["git", "checkout", "--", "data/sold.json"], cwd=ROOT)
+            try:
+                sold = json.loads(SOLD.read_text(encoding="utf-8"))
+            except Exception:
+                sold = {}
         print(f"resume: {len(sold)} records already scraped", flush=True)
 
     todo = [p for p in products if str(p["no"]) not in sold]
@@ -124,17 +133,28 @@ def main():
 
         results = scrape_batch(records)
         for item in results:
+            # 清理可能的孤立代理字符，避免 UTF-8 编码失败
+            title = item.get("title", "")
+            if isinstance(title, str):
+                title = title.encode("utf-8", "ignore").decode("utf-8")
             sold[str(item["no"])] = {
                 "sold": item.get("sold"),
-                "title": item.get("title", ""),
+                "title": title,
             }
 
-        SOLD.write_text(json.dumps(sold, ensure_ascii=False, indent=2), encoding="utf-8")
+        # ensure_ascii=False 保留中文，但写入失败时降级为 ascii 转义
+        try:
+            SOLD.write_text(json.dumps(sold, ensure_ascii=False, indent=2), encoding="utf-8")
+        except UnicodeEncodeError:
+            SOLD.write_text(json.dumps(sold, ensure_ascii=True, indent=2), encoding="utf-8")
         got = sum(1 for r in results if r.get("sold"))
         print(f"batch done: {got}/{len(records)} sold captured, total {len(sold)}/{len(products)}", flush=True)
         time.sleep(2)
 
     print("\nALL DONE", flush=True)
+    # 写入完成标记文件，供 auto_pr.sh 检测
+    marker = Path("/tmp/scrape-done.marker")
+    marker.write_text(str(len(sold)), encoding="utf-8")
 
 
 if __name__ == "__main__":

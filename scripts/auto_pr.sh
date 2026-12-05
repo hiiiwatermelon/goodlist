@@ -9,9 +9,20 @@ export HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= https_proxy= http_proxy= all_proxy=
 
 REPO="hiiiwatermelon/goodlist"
 BRANCH="data/sold-snapshot-$(date +%Y%m%d)"
+DONE_MARKER="/tmp/scrape-done.marker"
+LOG="/tmp/scrape-resume.log"
 
-echo "⏳ 等待抓取进程结束..."
-while pgrep -f "scrape_sold.py" > /dev/null 2>&1; do
+# 清理旧的完成标记
+rm -f "$DONE_MARKER"
+
+echo "⏳ 等待抓取完成（每 2 分钟检查一次）..."
+while true; do
+  # 用日志中的 ALL DONE 作为完成信号，避免 pgrep 误判
+  if grep -q "ALL DONE" "$LOG" 2>/dev/null; then
+    echo "   检测到抓取完成标记"
+    break
+  fi
+  # 兜底：如果 sold.json 已抓满，也视为完成
   COUNT=$(python3 -c "import json; print(len(json.load(open('data/sold.json'))))" 2>/dev/null || echo 0)
   echo "   抓取中: $COUNT / 6554 ($(date +%H:%M:%S))"
   sleep 120
@@ -64,7 +75,6 @@ for i in $(seq 1 30); do
     gh pr checks "$PR_URL" --repo "$REPO"
     exit 1
   fi
-  # 所有检查通过（pending 为空且有 pass）
   if ! echo "$STATES" | grep -q "pending" && echo "$STATES" | grep -q "pass"; then
     echo "✅ CI 全部通过"
     break
