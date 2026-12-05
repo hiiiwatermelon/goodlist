@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="选品库 · 6554 件精选商品链接，支持搜索、筛选与快速跳转" />
+  <title>选品库 · 精选商品导航</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">精</span>
+        <div>
+          <h1 class="brand-title">选品库</h1>
+          <p class="brand-subtitle">精选商品链接导航</p>
+        </div>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <div class="stat"><strong>—</strong><span>商品总数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h2 class="hero-title">发现好物，一站直达</h2>
+        <p class="hero-desc">共收录 <strong id="heroCount">—</strong> 件精选商品，涵盖学习资料、生活好物、数字资源等。支持关键词搜索与来源筛选。</p>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </span>
+          <input type="search" id="searchInput" placeholder="搜索商品名称，如「语文」「雅思」「租号」…" autocomplete="off" />
+          <button class="clear-btn" id="clearBtn" title="清空搜索" hidden>✕</button>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="filter-chip active" data-source="all">全部来源</button>
+          <button class="filter-chip" data-source="xhslink.com">短链接</button>
+          <button class="filter-chip" data-source="xiaohongshu.com">小红书直达</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="container">
+        <div class="results-bar">
+          <p class="results-info" id="resultsInfo">加载中…</p>
+          <div class="sort-box">
+            <label for="sortSelect">排序：</label>
+            <select id="sortSelect">
+              <option value="default">默认序号</option>
+              <option value="name">名称 A→Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="grid" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">🔍</div>
+          <p>没有找到匹配的商品</p>
+          <span>试试更换关键词或筛选条件</span>
+        </div>
+
+        <nav class="pagination" id="pagination" aria-label="分页导航"></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>数据来源：飞书多维表格「选品库导出商品链接」 · 共 <span id="footerCount">—</span> 件商品</p>
+      <p class="footer-note">仅供浏览与学习交流，商品信息以原链接为准。</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
