@@ -17,26 +17,31 @@ DATA = ROOT / "data" / "products.json"
 SOLD = ROOT / "data" / "sold.json"
 TMP_IN = ROOT / "data" / ".scrape_in.json"
 TMP_OUT = ROOT / "data" / ".scrape_out.json"
-BATCH = 200
-RESOLVE_WORKERS = 12
+BATCH = 120
+RESOLVE_WORKERS = 3
+RESOLVE_RETRIES = 3
 
 UA_MOBILE = "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
 
 
 def resolve_short(url):
-    try:
-        r = subprocess.run(
-            ["curl", "-sL", "--max-time", "20", "-w", "\n@@URL@@%{url_effective}",
-             "-A", UA_MOBILE, url],
-            capture_output=True, text=True, timeout=25,
-        )
-        m = re.search(r"@@URL@@(.+)", r.stdout)
-        real = m.group(1).strip() if m else None
-        if real and "goods-detail" in real:
-            return real
-        return None
-    except Exception:
-        return None
+    """解析短链，失败时重试（退避），降低并发避免触发小红书限流。"""
+    for attempt in range(RESOLVE_RETRIES):
+        try:
+            r = subprocess.run(
+                ["curl", "-sL", "--max-time", "20", "-w", "\n@@URL@@%{url_effective}",
+                 "-A", UA_MOBILE, url],
+                capture_output=True, text=True, timeout=25,
+            )
+            m = re.search(r"@@URL@@(.+)", r.stdout)
+            real = m.group(1).strip() if m else None
+            if real and "goods-detail" in real:
+                return real
+        except Exception:
+            pass
+        if attempt < RESOLVE_RETRIES - 1:
+            time.sleep(2 * (attempt + 1))
+    return None
 
 
 def build_js():
@@ -126,6 +131,18 @@ def main():
         ok_resolve = sum(1 for u in real_urls if u)
         print(f"resolved {ok_resolve}/{len(batch)} in {time.time()-t0:.1f}s", flush=True)
 
+        # 限流检测：解析成功率低于 30% 时，长等待让风控解除（最多重试 5 次）
+        retry = 0
+        while ok_resolve < len(batch) * 0.3 and retry < 5:
+            wait = 60 * (retry + 1)
+            print(f"⚠️ 疑似限流（成功率 {ok_resolve}/{len(batch)}），等待 {wait}s 后重试 (第 {retry+1}/5 次)", flush=True)
+            time.sleep(wait)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=RESOLVE_WORKERS) as ex:
+                real_urls = list(ex.map(lambda p: resolve_short(p["url"]), batch))
+            ok_resolve = sum(1 for u in real_urls if u)
+            print(f"  重试后 resolved {ok_resolve}/{len(batch)}", flush=True)
+            retry += 1
+
         records = [
             {"no": p["no"], "real_url": u}
             for p, u in zip(batch, real_urls) if u
@@ -149,7 +166,7 @@ def main():
             SOLD.write_text(json.dumps(sold, ensure_ascii=True, indent=2), encoding="utf-8")
         got = sum(1 for r in results if r.get("sold"))
         print(f"batch done: {got}/{len(records)} sold captured, total {len(sold)}/{len(products)}", flush=True)
-        time.sleep(2)
+        time.sleep(8)  # 批次间冷却，降低触发风控概率
 
     print("\nALL DONE", flush=True)
     # 写入完成标记文件，供 auto_pr.sh 检测
