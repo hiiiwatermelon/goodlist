@@ -34,17 +34,36 @@ python3 -m http.server 8765
   - 字段：`no`（序号）、`name`（商品名称）、`url`（商品链接）、`id`（记录 ID）、`tag`（分类标签）
   - 标签分布：学习 2,182 件 / 职场 1,036 件 / 其他 958 件
   - 已过滤：K12/高中教培、教资/招教类共 2,378 件（保留非教培商品如壁纸、手账等）
-  - 链接域名：`xhslink.com`（5,503 条）、`www.xiaohongshu.com`（1,051 条）
+  - 链接域名：`xhslink.com`、`www.xiaohongshu.com`
 - 销量数据：`data/sold.json`
-  - 来源：小红书商品详情页首屏「已售」快照
+  - 来源：小红书公开商品详情页首屏「已售」快照
   - 字段：`no` → `{ sold: 销量数值, title: 页面标题 }`
 
-## 销量抓取脚本
+## 自动抓取（GitHub Actions）
+
+`.github/workflows/scrape-sold.yml` 每 6 小时自动执行一次，也可在 Actions 页面手动触发：
+
+- **完全匿名**：Playwright 全新 browser context，不加载任何 cookie / localStorage / 用户 profile，不登录小红书账号
+- **低频防风控**：串行处理，每条间隔 3 秒，每批 60 条，连续失败 10 次自动中止
+- **自动 CI**：抓到数据后自动建分支 → 提 PR → CI 校验 → 合并到 main
+
+### 使用国内 IP 代理（可选）
+
+默认走 GitHub Actions 境外 IP。若需国内 IP 出口，在仓库 Settings → Secrets and variables → Actions 新增 secret：
+
+```
+XHS_PROXY = http://user:pass@your-proxy-host:port
+```
+
+留空则直连。代理仅用于访问公开商品页，不涉及任何账号登录。
+
+### 本地手动抓取
 
 ```bash
+npm install && npx playwright install chromium
+node scripts/gh_scrape.mjs
+# 或旧版 Python 脚本（本机 ego-browser）
 python3 scripts/scrape_sold.py
 ```
 
-脚本会解析短链 → 打开真实商品页 → 读取「已售」数量，支持断点续传（结果写入 `data/sold.json`，每 200 条保存一次）。全量约需 2 小时。
-
-数据为抓取时点的快照，如需更新，重新运行脚本或导出飞书表格覆盖对应数据文件即可。
+数据为抓取时点的快照。如需更新飞书源数据，重新导出并覆盖 `data/products.json` 即可。
