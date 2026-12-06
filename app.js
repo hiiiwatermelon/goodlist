@@ -197,9 +197,14 @@
     el.rankingPanel.hidden = false;
     el.rankingNote.textContent = "基于小红书商品页「已售」快照 · 已采集 " + soldCount.toLocaleString("zh-CN") + " 件";
 
-    var top = state.all.filter(function (item) {
-      return item.tag === state.rankTag && soldOf(item) !== null;
-    }).sort(function (a, b) { return soldOf(b) - soldOf(a); }).slice(0, 10);
+    var matched = state.all.filter(function (item) {
+      var match = state.rankTag === "副业"
+        ? item.subtag === "副业"
+        : item.tag === state.rankTag;
+      return match && soldOf(item) !== null;
+    }).sort(function (a, b) { return soldOf(b) - soldOf(a); });
+    // 副业清单条目较少，全部展示；其他标签只显示 Top 10
+    var top = state.rankTag === "副业" ? matched : matched.slice(0, 10);
 
     if (top.length === 0) {
       el.rankingList.innerHTML = '<li class="ranking-empty">该分类暂无销量数据</li>';
