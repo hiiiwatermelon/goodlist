@@ -1,5 +1,6 @@
 # 临时抓取文件
 data/.scrape_*.json
+data/.keep51_*.json
 
 # 原始全量数据备份（含已过滤的 K12 内容）
 data/products_full_backup.json
