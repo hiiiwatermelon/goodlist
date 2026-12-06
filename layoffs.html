@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="每日裁员新闻速览：国内外裁员、停产、劳动维权动态，按日期归档" />
+  <title>每日裁员新闻 · 选品库</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .news-wrap { max-width: 860px; margin: 0 auto; }
+    .news-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 8px; }
+    .news-toolbar input[type="search"] {
+      flex: 1; min-width: 220px; padding: 10px 14px; border: 1px solid #d8dee6;
+      border-radius: 10px; font-size: 14px; outline: none;
+    }
+    .news-toolbar input[type="search"]:focus { border-color: #5b7fff; }
+    .news-meta { color: #8a93a3; font-size: 13px; margin: 4px 0 20px; }
+    .day-block { margin-bottom: 28px; }
+    .day-title { font-size: 18px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #eef1f5; }
+    .news-card {
+      background: #fff; border: 1px solid #e7ebf0; border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 12px; transition: box-shadow .15s ease;
+    }
+    .news-card:hover { box-shadow: 0 4px 14px rgba(30,40,60,.08); }
+    .news-card h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
+    .news-card h3 a { color: #1f2b43; text-decoration: none; }
+    .news-card h3 a:hover { color: #5b7fff; }
+    .news-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; color: #4a5468; }
+    .news-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .news-tag {
+      font-size: 12px; padding: 2px 9px; border-radius: 999px;
+      background: #f0f3f8; color: #5a6579;
+    }
+    .news-source { font-size: 12px; color: #9aa3b2; margin-left: auto; }
+    .cat-chip {
+      display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px;
+      border-radius: 6px; margin-right: 8px; vertical-align: 2px;
+    }
+    .cat-国内 { background: #ffe9e3; color: #c2452a; }
+    .cat-全球科技 { background: #e6ecff; color: #3a5ccc; }
+    .cat-行业观察 { background: #e8f6ec; color: #2c8a52; }
+    .cat-全球其他 { background: #f2ecfb; color: #7443b8; }
+    .cat-劳动维权 { background: #fff6dd; color: #a67c00; }
+    .news-empty { text-align: center; color: #8a93a3; padding: 40px 0; }
+    .back-link { display: inline-block; margin: 18px 0 0; font-size: 14px; color: #5b7fff; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">察</span>
+        <div>
+          <h1 class="brand-title">每日裁员新闻</h1>
+          <p class="brand-subtitle">国内外裁员 · 停产 · 劳动维权动态归档</p>
+        </div>
+      </div>
+      <div class="header-stats" id="headerStats">
+        <div class="stat"><strong id="statDays">—</strong><span>收录天数</span></div>
+        <div class="stat"><strong id="statItems">—</strong><span>新闻条数</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container news-wrap">
+      <a class="back-link" href="index.html">← 返回选品库首页</a>
+      <div class="news-toolbar">
+        <input type="search" id="newsSearch" placeholder="搜索公司或关键词，如「娃哈哈」「Amazon」…" autocomplete="off" />
+      </div>
+      <p class="news-meta" id="newsMeta">加载中…</p>
+      <div id="newsList" aria-live="polite"></div>
+      <div class="news-empty" id="newsEmpty" hidden>没有匹配的新闻</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>数据来源：公开媒体报道，每日自动汇总 · 条目以原链接为准</p>
+      <p class="footer-note">仅供信息浏览与学习交流，不构成任何法律或投资建议。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var state = { days: [], query: "" };
+      var el = {
+        list: document.getElementById("newsList"),
+        empty: document.getElementById("newsEmpty"),
+        meta: document.getElementById("newsMeta"),
+        search: document.getElementById("newsSearch"),
+        statDays: document.getElementById("statDays"),
+        statItems: document.getElementById("statItems")
+      };
+
+      function escapeHTML(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function filtered() {
+        var q = state.query.trim().toLowerCase();
+        if (!q) return state.days;
+        return state.days
+          .map(function (d) {
+            var items = d.items.filter(function (it) {
+              return [it.title, it.summary, it.source, it.category]
+                .concat(it.tags || [])
+                .join(" ").toLowerCase().indexOf(q) !== -1;
+            });
+            return items.length ? { date: d.date, items: items } : null;
+          })
+          .filter(Boolean);
+      }
+
+      function render() {
+        var days = filtered();
+        var totalItems = days.reduce(function (n, d) { return n + d.items.length; }, 0);
+        el.meta.textContent = state.query
+          ? "搜索「" + state.query + "」命中 " + totalItems + " 条"
+          : "共收录 " + state.days.length + " 天 / " +
+            state.days.reduce(function (n, d) { return n + d.items.length; }, 0) + " 条新闻 · 最近更新 " +
+            (state.days[0] ? state.days[0].date : "—");
+        el.list.innerHTML = days.map(function (d) {
+          return '<section class="day-block">' +
+            '<h2 class="day-title">' + d.date + "</h2>" +
+            d.items.map(function (it) {
+              var tags = (it.tags || []).map(function (t) {
+                return '<span class="news-tag">#' + escapeHTML(t) + "</span>";
+              }).join("");
+              return '<article class="news-card">' +
+                "<h3>" +
+                  '<span class="cat-chip cat-' + it.category + '">' + it.category + "</span>" +
+                  '<a href="' + it.url + '" target="_blank" rel="noopener">' + escapeHTML(it.title) + "</a>" +
+                "</h3>" +
+                "<p>" + escapeHTML(it.summary) + "</p>" +
+                '<div class="news-tags">' + tags +
+                  '<span class="news-source">' + escapeHTML(it.source || "") + "</span>" +
+                "</div>" +
+                "</article>";
+            }).join("") +
+            "</section>";
+        }).join("");
+        el.empty.hidden = days.length > 0;
+        el.statDays.textContent = state.days.length;
+        el.statItems.textContent = state.days.reduce(function (n, d) { return n + d.items.length; }, 0);
+      }
+
+      el.search.addEventListener("input", function () {
+        state.query = this.value;
+        render();
+      });
+
+      fetch("data/layoffs.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          state.days = (data.days || []).sort(function (a, b) {
+            return b.date.localeCompare(a.date);
+          });
+          render();
+        })
+        .catch(function () {
+          el.meta.textContent = "数据加载失败，请稍后刷新。";
+        });
+    })();
+  </script>
+</body>
+</html>

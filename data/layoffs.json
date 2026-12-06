@@ -1,0 +1,82 @@
+{
+  "updated": "2026-12-06",
+  "days": [
+    {
+      "date": "2026-12-06",
+      "items": [
+        {
+          "category": "国内",
+          "title": "娃哈哈下沙基地多产线停摆，员工待岗收入锐减，部分按 0.6N 签离职",
+          "summary": "据九派新闻、每日经济新闻 12 月 5-6 日报道，娃哈哈下沙基地 11 月 13 日前后停工，截至 11 月底全国至少 6 家工厂（杭州、重庆涪陵、甘肃天水等地）暂停生产，桶装水供应紧张。留守员工待岗月收入锐减（有员工扣完五险一金到手仅数百元）；12 月 3 日起部分员工签署离职补偿协议，方案为 0.6N（无 N+1），且基数是过去一年降薪约一半后的新标准，协议签字时无甲方名称、无公章，员工需先撤销全部仲裁和起诉。宏胜集团 11 月连续发布任免通知，11 月 17 日一份文件免职 173 人。",
+          "source": "每日经济新闻 / 九派新闻",
+          "url": "https://www.nbd.com.cn/articles/2026-12-06/4670336.html",
+          "date": "2026-12-06",
+          "tags": ["娃哈哈", "停产", "待岗", "0.6N补偿"]
+        },
+        {
+          "category": "国内",
+          "title": "奥迪中国年内持续人员调整，解除合同补偿方案为 N+4",
+          "summary": "据界面新闻 12 月 4 日报道并经内部人士证实，奥迪中国年内持续进行人员调整，最近一轮较大范围变动发生在 10-11 月，涉及研发、销售和公关等部门，解除劳动合同补偿方案为 N+4。背景是长春 PPE 工厂产能利用率跌破 10%（被称「幽灵工厂」）、2026 年中国业务利润同比下滑 74%，奥迪已确立与一汽、上汽「双品牌、双合作伙伴」渠道架构。",
+          "source": "界面新闻 / 新浪财经",
+          "url": "https://finance.sina.com.cn/wm/2026-12-05/doc-inkcaxqn7933287.shtml",
+          "date": "2026-12-05",
+          "tags": ["奥迪", "汽车", "N+4补偿"]
+        },
+        {
+          "category": "劳动维权",
+          "title": "广州 IT 经理劳动仲裁胜诉：公司被认定违法裁员，判赔超 24 万元",
+          "summary": "红星新闻报道：48 岁的 IT 经理陈先生被德瑞医疗以「违规乘一等座、采购价格过高、自行保管硬盘、私自远程控制同事电脑」四项处分解除劳动合同。广州市劳动人事争议仲裁院对四项违规均不予认可，认定公司系违法解除劳动关系，裁决支付赔偿金、未休年假工资等共计 24 万余元。当事人已向法院提起民事诉讼。",
+          "source": "红星新闻",
+          "url": "https://m.ximalaya.com/sound/763880382",
+          "date": "2026-12-06",
+          "tags": ["劳动仲裁", "违法解除", "判赔"]
+        },
+        {
+          "category": "全球观察",
+          "title": "全球 CXO 集体做减法：Evotec 两轮裁员最高 1400 人，Catalent 关闭比利时基地",
+          "summary": "虎嗅 12 月 6 日分析指出，全球医药外包（CXO）行业集体收缩：德国 Evotec 两轮重组（Priority Reset + Horizon）裁员合计最高达 1400 人，站点从 19 个减至 10 个；Catalent 自 2023 年起持续裁员并关闭比利时 Gosselies 细胞治疗基地（约 150 人）；药明康德、Charles River 等则选择剥离重资产、非主业业务。被卖掉的资产共性是「重资产、协同弱、有地缘冲突」。",
+          "source": "虎嗅",
+          "url": "https://www.huxiu.com/article/4911242.html",
+          "date": "2026-12-06",
+          "tags": ["CXO", "医药外包", "行业收缩"]
+        },
+        {
+          "category": "全球科技",
+          "title": "Goldman Sachs：AI 相关裁员 20.8 万人，但数据中心建设新增 31.9 万岗位",
+          "summary": "高盛最新报告显示，2022 年以来企业裁员中被明确归因于 AI 的约 20.8 万人（占科技裁员约 20.4%），而同期数据中心建设新增约 31.9 万个就业岗位——AI 对劳动力市场的影响目前更多体现为基建资本开支热潮，而非大面积的生产力替代。",
+          "source": "Fortune / Goldman Sachs",
+          "url": "https://fortune.com/2026/12/04/goldman-sachs-ai-layoffs-data-center-construction-jobs-adoption-tracker/",
+          "date": "2026-12-04",
+          "tags": ["AI裁员", "数据中心", "就业结构"]
+        },
+        {
+          "category": "全球科技",
+          "title": "Amazon 确认新一轮企业裁员，涉及 Books、Kindle、Amazon Business 与 HR",
+          "summary": "亚马逊确认执行新一轮企业裁员，本轮涉及图书（Books）、Kindle、Amazon Business 及人力资源团队。这是 2026 年内多轮裁员中的最新一次，公司持续在非核心业务上收缩。",
+          "source": "Metaintro Layoffs Tracker",
+          "url": "https://www.metaintro.com/layoffs?sector=transport",
+          "date": "2026-12-01",
+          "tags": ["Amazon", "科技公司", "多轮裁员"]
+        },
+        {
+          "category": "全球科技",
+          "title": "Flock Safety 裁员 32%（约 400 人），创 2017 年成立以来最难一年",
+          "summary": "美国自动车牌识别公司 Flock Safety 通过 WARN 文件确认裁员约 1200 名员工中的 32%（近 400 人），12 月 1 日生效。公司称 2026 年增长放缓，且警察滥用摄像头数据库的案例和合同流失不断累积；裁员后将「全力押注无人机」业务。",
+          "source": "WARN filing / Google News",
+          "url": "https://pathandpay.com/articles/flock-safety-cuts-a-third-of-its-1-200-person-workforce",
+          "date": "2026-12-01",
+          "tags": ["Flock Safety", "监控科技", "32%裁员"]
+        },
+        {
+          "category": "全球其他",
+          "title": "本周全球多行业裁员速览：Santander 2308 人、Husqvarna 1000 人、Czech Railways 900 人等",
+          "summary": "据全球裁员追踪站本周记录：西班牙桑坦德银行 12 月 1 日宣布裁减 2308 人；胡斯瓦纳（Husqvarna）12 月 3 日成本削减裁员 1000 人；捷克铁路 12 月 4 日宣布明年 1 月起最多裁 900 人；先正达（Syngenta）12 月 2 日 377 人（格拉斯哥工厂 2027 年 6 月停产）；博彩公司 Betfred 12 月 4 日总部磋商裁至多 150 人；嘉吉（Cargill）12 月 2 日 450 人重组。",
+          "source": "Metaintro / LayoffHedge",
+          "url": "https://layoffhedge.com/industry/manufacturing-layoffs-2026",
+          "date": "2026-12-06",
+          "tags": ["银行", "制造", "本周汇总"]
+        }
+      ]
+    }
+  ]
+}
