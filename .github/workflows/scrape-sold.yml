@@ -4,8 +4,10 @@ name: Scrape Sold Counts
 # 安全：全程匿名，不使用任何小红书登录态/cookie/profile。
 on:
   schedule:
-    # 每 6 小时执行一次（UTC 时间），避开高峰期
-    - cron: '0 */6 * * *'
+    # 每 6 小时执行一次（UTC 时间）。错开整点 18 分，避开 GitHub 整点调度拥堵
+    # （GitHub 官方已知：cron 整点在高负载时会延迟或跳过）。
+    # UTC 6:18 / 12:18 / 18:18 / 0:18 = 北京时间 14:18 / 20:18 / 2:18 / 8:18
+    - cron: '18 6,12,18,0 * * *'
   workflow_dispatch:  # 支持手动触发
 
 permissions:
