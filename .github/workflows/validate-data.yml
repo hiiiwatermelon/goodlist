@@ -64,6 +64,34 @@ jobs:
           print(f"✅ sold.json 校验通过: {len(data)} 条记录, {valid} 条有销量")
           PY
 
+      - name: 校验 layoffs.json
+        run: |
+          python3 - <<'PY'
+          import json, os
+          if not os.path.exists('data/layoffs.json'):
+              print("⚠️ layoffs.json 不存在，跳过")
+              raise SystemExit(0)
+          with open('data/layoffs.json', encoding='utf-8') as f:
+              data = json.load(f)
+          assert isinstance(data, dict), "layoffs.json 顶层必须是对象"
+          days = data.get('days')
+          assert isinstance(days, list) and days, "days 必须是非空数组"
+          seen_days, total = set(), 0
+          for d in days:
+              assert 'date' in d and isinstance(d['items'], list), f"day 结构错误: {d.get('date')}"
+              assert d['date'] not in seen_days, f"日期重复: {d['date']}"
+              seen_days.add(d['date'])
+              for i, item in enumerate(d['items']):
+                  loc = f"{d['date']}[{i}]"
+                  for k in ('category', 'title', 'url'):
+                      assert item.get(k), f"{loc} 缺少 {k}"
+                  assert item['url'].startswith('http'), f"{loc} URL 非法: {item['url']}"
+                  total += 1
+          urls = [i['url'] for d in days for i in d['items']]
+          assert len(urls) == len(set(urls)), "存在重复 URL"
+          print(f"✅ layoffs.json 校验通过: {len(days)} 天 / {total} 条")
+          PY
+
       - name: 校验网站文件引用
         run: |
           python3 - <<'PY'
