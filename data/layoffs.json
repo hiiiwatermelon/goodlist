@@ -1,6 +1,118 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-15",
   "days": [
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "category": "国内",
+          "title": "大众集团加速裁员约 1.5 万人，主动离职最高补助 36 万元",
+          "summary": "大众集团加快「2030 未来计划」：12 月 8 日推出新一轮离职与部分退休方案，面向大众股份公司与奥迪股份公司约 1.5 万名员工。离职方案短期目标削减约 7500 岗位，部分退休计划扩大到 1970、1971 年出生员工（德国覆盖约 8000 人）。12 月 9 日新增「冲刺奖励」：2027 年 2 月 28 日前签约离职者最高获 5 万欧元毛额补助（约 36 万元人民币），之后签约降至 2.5 万欧元。预计重组费用约 35 亿欧元。背景：大众前三季度营业利润同比下滑 98.7%，全球交付下滑 9%，中国市场交付同比大跌 30.2%。",
+          "source": "红星新闻 / 时代财经 / 腾讯新闻",
+          "url": "https://news.qq.com/rain/a/20261215A0572H00",
+          "date": "2026-12-15",
+          "tags": [
+            "大众汽车",
+            "1.5万人",
+            "自愿离职",
+            "奥迪"
+          ]
+        },
+        {
+          "category": "劳动维权",
+          "title": "江西一工程咨询公司拖欠提成被裁：仲裁裁决支付 7.76 万元",
+          "summary": "南昌市东湖区劳动人事争议仲裁委员会 12 月 15 日公告：江苏纬信工程咨询有限公司江西分公司无故缺席庭审，被裁决向员工刘仲支付 2023 年 4 月至 2025 年 2 月拖欠业绩提成 64591.51 元，以及解除劳动关系经济补偿 13000 元，合计 77591.51 元。",
+          "source": "南昌市东湖区人民政府",
+          "url": "https://dhq.nc.gov.cn/dhqrmzf/gsgg/202612/ccefeb409ff64606bec7dfd5dbe4457b.shtml",
+          "date": "2026-12-15",
+          "tags": [
+            "劳动仲裁",
+            "拖欠工资",
+            "经济补偿"
+          ]
+        },
+        {
+          "category": "全球科技",
+          "title": "SK Telecom 12 月 10 日裁员 730 人（占员工 15.1%）",
+          "summary": "据全球裁员追踪站 LayoffHedge，韩国 SK Telecom 于 12 月 10 日裁员 730 人，占其员工总数 15.1%，为公司重组的一部分。",
+          "source": "LayoffHedge",
+          "url": "https://layoffhedge.com/trends/december-2026-layoffs",
+          "date": "2026-12-15",
+          "tags": [
+            "SK Telecom",
+            "韩国",
+            "15.1%裁员"
+          ]
+        },
+        {
+          "category": "全球科技",
+          "title": "Spotify 12 月 9 日裁员 400 人（占 5.5%）",
+          "summary": "据 LayoffHedge 记录，音乐流媒体 Spotify 于 12 月 9 日裁员 400 人，占员工总数 5.5%，归为重组类。",
+          "source": "LayoffHedge",
+          "url": "https://layoffhedge.com/trends/december-2026-layoffs",
+          "date": "2026-12-15",
+          "tags": [
+            "Spotify",
+            "流媒体",
+            "重组"
+          ]
+        },
+        {
+          "category": "全球科技",
+          "title": "美国 12 月裁员潮持续：Boeing 835 人、iQor 536 人、Synopsys 128 人",
+          "summary": "据 WARN 官方文件追踪站（12 月 14 日更新），12 月共有 165 份 WARN 通知涉及 16978 名工人。近期较大裁员：Boeing 波音（12 月 10 日申报，835 人）、iQor Holdings（536 人）、BEST Crowd Management（716 人）、Synopsys 新思科技（12 月 16 日生效，128 人）、General Jackson Showboat（114 人）。",
+          "source": "WARN Act Tracker / Layoff Alerts",
+          "url": "https://warnacttracker.com/upcoming-layoffs",
+          "date": "2026-12-15",
+          "tags": [
+            "WARN通知",
+            "波音",
+            "新思科技",
+            "美国"
+          ]
+        },
+        {
+          "category": "全球其他",
+          "title": "12 月全球裁员追踪：累计 29733 人 / 107 家公司，BASF 裁 2000 人",
+          "summary": "LayoffHedge 统计显示，2026 年 12 月已有 107 家公司裁员合计 29733 人，最大单笔为西班牙桑坦德银行 2308 人。近期较大事件：化工巨头 BASF 12 月 11 日裁 2000 人（成本削减）、Foster Farms 12 月 8 日裁 1382 人、德国物流 Fiege 12 月 10 日裁 1250 人、Nutrien 裁 800 人、雷诺 700 人。",
+          "source": "LayoffHedge",
+          "url": "https://layoffhedge.com/trends/december-2026-layoffs",
+          "date": "2026-12-15",
+          "tags": [
+            "全球汇总",
+            "BASF",
+            "汽车",
+            "化工"
+          ]
+        },
+        {
+          "category": "行业观察",
+          "title": "化工与制造业持续收缩：Flex、Albemarle、马瑞利等多家裁员",
+          "summary": "12 月上旬制造业与化工业裁员密集：电子制造服务商 Flex 12 月 9 日裁 550 人、锂化学品公司 Albemarle 12 月 7 日裁 275 人、汽车零部件马瑞利（Marelli）12 月 9 日与 11 日分别裁 249 和 230 人、Archer Aviation 裁 432 人（占 26%）。反映全球制造业在需求疲软与成本压力下的持续精简。",
+          "source": "LayoffHedge",
+          "url": "https://layoffhedge.com/trends/december-2026-layoffs",
+          "date": "2026-12-15",
+          "tags": [
+            "制造业",
+            "化工",
+            "汽车零部件"
+          ]
+        },
+        {
+          "category": "全球科技",
+          "title": "TEGNA 成为 12 月少数明确标注「AI 驱动」的裁员案例（177 人）",
+          "summary": "在 LayoffHedge 12 月裁员列表中，美国媒体公司 TEGNA 于 12 月 4 日裁员 177 人，是少数被明确归类为「AI-DRIVEN（AI 驱动）」的案例，其余多数为重组（RESTRUCTURE）、成本削减（COST CUT）或需求疲软（WEAK DEMAND）。",
+          "source": "LayoffHedge",
+          "url": "https://layoffhedge.com/trends/december-2026-layoffs",
+          "date": "2026-12-15",
+          "tags": [
+            "AI裁员",
+            "TEGNA",
+            "媒体"
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-07",
       "items": [
