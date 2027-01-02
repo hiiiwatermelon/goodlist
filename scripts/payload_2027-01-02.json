@@ -1,0 +1,131 @@
+{
+  "date": "2027-01-02",
+  "items": [
+    {
+      "category": "国内",
+      "title": "「加班也弥补不了落差」：广州升皓游戏发全员信宣布经营性调整，AI 冲击买量美术外包主业",
+      "summary": "网易/腾讯新闻 1 月 2 日游戏行业周报（转引 GameQuest）报道，广州升皓游戏科技有限公司发布全员公开信，称受 AI 技术快速迭代冲击叠加原有业务经营压力，决定启动经营性组织调整，并与员工逐一协商劳动关系安排。公开信坦言，近两年 AI 发展超出预期，买量美术赛道剧烈变化，过去需大量人力完成的买量视频制作、UE 相关工作已有不少环节可由 AI 工具承接，导致公司原有主营业务大面积停摆，「原有岗位职责与当下技术走向之间，已经出现了依靠加班也无法弥补的落差」。升皓游戏深耕 UE 游戏美术外包十余年，拥有 40—50 人专业美术团队，曾服务腾讯、网易、三七互娱、波克、点点互动等厂商；公开信未披露涉及人数与补偿方案。",
+      "source": "网易/腾讯新闻（GameQuest）",
+      "url": "https://www.163.com/dy/article/LFKG2FMI0553OKLX.html",
+      "date": "2027-01-02",
+      "tags": ["升皓游戏", "AI替代", "游戏美术外包", "经营性调整", "广州"]
+    },
+    {
+      "category": "国内",
+      "title": "网易回应「多业务裁员、网易传媒为重灾区」传闻：属正常业务调整，仍在持续招聘人才",
+      "summary": "uSMART 盈立证券报道，针对内媒指网易（09999.HK）自上月起多个业务被裁员、重灾区为网易传媒并波及游戏部门，网易内部人士回应称消息不实，属公司正常业务调整与人员流动，公司层面仍在持续招聘优质人才。报道称，为促进业务良性发展，网易传媒部分业务线近期进行内部资源整合，未来将持续加码内容赛道，探索 AIGC 及元宇宙等新技术赋能内容。该回应属辟谣性质，未披露具体岗位变动规模，与同期大厂年底组织调整潮形成对照。",
+      "source": "uSMART 盈立证券",
+      "url": "https://www.usmart.hk/zh-cn/news-detail/7153891591311180075",
+      "date": "2027-01-02",
+      "tags": ["网易", "辟谣", "网易传媒", "业务调整", "AIGC"]
+    },
+    {
+      "category": "国内",
+      "title": "恒安嘉新「1 月底缩至 550 人」大限临近：欠薪保底每月 2600 元，差额计入年内补发",
+      "summary": "网易 1 月 2 日仍可见的公开信跟踪报道显示，恒安嘉新因股权回购纠纷引发银行抽贷超 1.4 亿元、现金流紧张及多月欠薪，计划于 2027 年 1 月底前将人员规模优化至 550 人并暂停全部招聘，岗位缺口由实习生补充。对离职员工依法协商欠薪与离职补偿；在 2026 年 12 月至 2027 年 4 月集中归还 2.2 亿元银行贷款期间，如现金流不足每人每月至少发放 2600 元、差额计入欠薪，计划 2027 年 5 月起恢复正常发薪、12 月底前补发全部欠薪，社保公积金正常缴纳且缴费基数不因欠薪降低，并拟于 2027 年 6 月后实施覆盖约 90% 员工的股权激励。随着 1 月底节点临近，该案成为 A 股/网络安全行业现金流危机下缩编的典型样本。",
+      "source": "网易",
+      "url": "https://www.163.com/dy/article/LD9168H30511D6RL.html",
+      "date": "2027-01-02",
+      "tags": ["恒安嘉新", "欠薪", "缩编", "550人", "网络安全"]
+    },
+    {
+      "category": "全球科技",
+      "title": "AI 芯片巨头博通再挥裁员刀：加州圣何塞、帕洛阿尔托两地合计裁 184 人，涉原 VMware 园区",
+      "summary": "腾讯新闻/网易 1 月 2 日消息（综合芯榜、爱集微），博通公司依据州政府提交文件，宣布在加州圣何塞工厂裁员 62 人、帕洛阿尔托工厂裁员 122 人，两处合计 184 人，预计 2027 年 2 月生效，受影响员工将至少提前 60 天收到通知。其中帕洛阿尔托 Hillview 大道 3421 号地址原为 VMware 园区，现为博通主要行政办公地点；自 2023 年 11 月以 690 亿美元完成对 VMware 收购以来，博通已累计裁减数千个 VMware 岗位。与此同时博通正加码 AI 芯片，2026 年 4 月宣布扩大与 Meta 合作开发下一代 AI 加速芯片，形成「一边赚 AI 的钱、一边裁员」的鲜明对照。",
+      "source": "腾讯新闻/网易（芯榜）",
+      "url": "https://news.qq.com/rain/a/20270102A055P500",
+      "date": "2027-01-02",
+      "tags": ["博通", "VMware", "圣何塞", "AI芯片", "184人"]
+    },
+    {
+      "category": "全球科技",
+      "title": "Cockroach Labs 裁撤几乎全部培训团队，1 月 1 日正式生效并撤回多名 1 月入职 Offer",
+      "summary": "Sulat News 1 月 2 日报道，CockroachDB 母公司 Cockroach Labs 高级员工 Greg L. Turnquist 在 X 披露，其所在的培训团队除一人外全部于 12 月 16 日收到裁员通知，1 月 1 日正式离职，其经理亦在列；Production Orchestration 团队一名前实习生表示，原定 1 月入职的软件工程师 Offer 因「组织重组」被撤回，且「受影响的不止我一人」。值得注意的是，公司 11 月 17 日刚刚宣布将全套 CockroachDB 付费培训目录向所有客户免费开放，四周后即裁撤培训团队；公开学习中部分实验已改为引导 Claude Code 完成数据库滚动重启与恢复等操作。公司未公布裁员人数，也未说明直播课程是否继续。",
+      "source": "Sulat News",
+      "url": "https://news.sulat.com/2027/01/02/cockroach-labs-layoffs",
+      "date": "2027-01-02",
+      "tags": ["Cockroach Labs", "培训团队", "撤回Offer", "AI转型", "1月1日生效"]
+    },
+    {
+      "category": "全球科技",
+      "title": "2027 开年硅谷裁员延续：博通 184 岗、Vanta 裁 16%，ARR 破 4 亿美元仍「精简重叠团队」",
+      "summary": "TechTimes UK 1 月 2 日报道，州就业备案显示博通将在帕洛阿尔托（122 人，2 月 12 日生效）与圣何塞（62 人，2 月 26 日生效）合计裁减 184 岗；同时旧金山网络安全合规软件公司 Vanta 宣布裁减约 16% 员工，尽管其 ARR 刚在 12 月 8 日突破 4 亿美元（距突破 3 亿美元仅 7 个月）。CEO Christina Cacioppo 在 12 月 16 日全员信中反思「我们曾假设加人就能加收入，结果人员翻倍后出现 GTM、G&A、EPD 团队与职责重叠，公司变大反而更迟缓、更缺授权」；TechCrunch 据 PitchBook 数据估算 16% 或涉及逾 315 人（未经公司确认），加州 WARN 备案列 117 岗。Vanta 发言人强调并非用 AI 工具直接替代被裁员工，而是「软件开发方式变了，小而专注的团队能做得更多」。两家公司备案合计 301 个岗位。",
+      "source": "TechTimes UK",
+      "url": "https://www.techtimes.co.uk/broadcom-vanta-california-tech-layoffs-2027-1811610",
+      "date": "2027-01-02",
+      "tags": ["博通", "Vanta", "ARR", "AI提效", "硅谷", "小团队"]
+    },
+    {
+      "category": "全球科技",
+      "title": "澳洲零售 Bunnings 裁撤 350 个科技岗位、业务移交塔塔顾问服务，科技人力缩减约 40%",
+      "summary": "BigGo 财经报道，澳洲 Wesfarmers 旗下五金零售巨头 Bunnings 决定裁撤 350 个科技岗位（230 个正职 + 120 个约聘），科技人力缩减约 40%，留任澳洲科技人员约 500 人，相关工作移交塔塔顾问服务（TCS）离岸交付；过渡期为 2026 年 12 月至 2027 年 1 月，多数受影响员工将在 2027 年头几周内离职，内部转调空间有限。报道指这反映澳洲零售商在本地人力、离岸交付与 AI 之间的权衡取舍，Wesfarmers 正收紧对 Bunnings 科技支出的审查，在成本纪律与数字服务投资之间寻求平衡。",
+      "source": "BigGo 财经",
+      "url": "https://finance.biggo.com.tw/news/ec895e35-3f1f-4454-9f08-5ee6c6795e20",
+      "date": "2027-01-02",
+      "tags": ["Bunnings", "Wesfarmers", "离岸外包", "TCS", "澳洲", "科技岗"]
+    },
+    {
+      "category": "全球科技",
+      "title": "《牧场物语》开发商 Marvelous 推行自愿提前退休计划裁 65 岗，申请期至 1 月 8 日",
+      "summary": "DVG 游戏网援引 Automaton、VGC 报道，《牧场物语》（Story of Seasons）开发商 Marvelous 宣布通过「自愿离职/提前退休」计划裁减 65 个职位，重组聚焦主机与 PC 的消费者业务部门（区别于移动与在线服务类游戏）。自愿离职申请受理期为 2026 年 12 月 14 日至 2027 年 1 月 8 日，适用全职及合同员工，离职员工预计在 2027 财年结束前（2027 年 3 月底）离开，并可获「特别一次性退休补偿金」及求职支持。公司称主机/PC 消费者游戏市场开发项目变大、周期拉长，需转向更灵活的内外部协作开发结构以优化员工规模。今年夏季曾有报道称腾讯考虑退出部分对日本游戏工作室的少数股权投资（含 Marvelous），腾讯回应称继续全力支持被投企业。",
+      "source": "DVG 游戏网（Automaton）",
+      "url": "https://m.dvg.cn/news/198644.html",
+      "date": "2027-01-02",
+      "tags": ["Marvelous", "牧场物语", "自愿离职", "日本游戏", "65人"]
+    },
+    {
+      "category": "北美 WARN",
+      "title": "BEST Crowd Management 1 月 2 日关闭伯明翰业务裁 716 人：12/8 才备案仅隔 25 天，律所启动调查",
+      "summary": "US指南、WBRC 与 WARNact 报道，活动安保与人群管理公司 BEST Crowd Management Inc. 于 2027 年 1 月 2 日正式关闭阿拉巴马州伯明翰业务（BJCC 会展中心地址），涉及 716 名员工，为 2026 年阿拉巴马州规模最大的单份 WARN 备案、超过全美 98% 的 WARN 备案。公司 12 月 8 日才向州劳动力部门备案，距生效日仅 25 天，明显短于联邦 WARN 法一般要求的提前 60 天书面通知；律所 Strauss Borrelli PLLC 已于 12 月 10 日宣布调查是否合规，但备案日不等于员工实际收到通知日，且活动安保行业大量按活动排班的非全职人员与法定例外情形尚待核实，现阶段不宜直接断定违规。",
+      "source": "US指南 / WBRC / WARNact",
+      "url": "https://us-guides.com/archives/35224",
+      "date": "2027-01-02",
+      "tags": ["BEST Crowd Management", "WARN", "716人", "60天通知", "伯明翰", "1月2日生效"]
+    },
+    {
+      "category": "北美 WARN",
+      "title": "Acme Markets 1 月 2 日新泽西 Hillsdale 裁 122 人：一年内第二轮 WARN，累计减员 275 人",
+      "summary": "LayoffTalk、Landed 报道，连锁超市 Acme Markets Inc. 依据新泽西州劳工与劳动力发展部官方 WARN 备案，于 2027 年 1 月 2 日在 Hillsdale 裁减 122 名员工，约占其 2 万名员工的 0.6%（人数由备案推算，公司未另行确认）。这是 Acme 过去一年第 2 轮、也是规模最大的一轮 WARN 裁员（上一轮为 2026 年 9 月 10 日 153 人，另 2026 年 8 月纽约州 115 人）；Landed 统计其近一年两州累计记录 275 岗。目前 Acme 暂无在招岗位，公司未披露遣散与再就业安排。",
+      "source": "LayoffTalk / Landed",
+      "url": "https://layofftalk.com/layoff/acme-markets-inc-2027-01-02",
+      "date": "2027-01-02",
+      "tags": ["Acme Markets", "WARN", "122人", "新泽西", "零售", "1月2日生效"]
+    },
+    {
+      "category": "北美 WARN",
+      "title": "1 月 2 日美国多州 WARN 集中生效：Vons 关店 78 人、VCA 18 人、FRC 89 人等新年首个工作日集中离岗",
+      "summary": "JobBFF（汇编斯坦福 Big Local News 各州官方 WARN 备案）、Layoff IQ 与 CaliforniaWarn 数据汇总，2027 年 1 月 2 日（新年首个工作日）为多州 WARN 裁员集中生效日：The Vons Companies 永久关闭加州 Anaheim Hills 门店裁 78 人（2026/10/30 备案，提前 64 天）；VCA Corporate Support Office 洛杉矶裁 18 人（2026/11/2 备案，61 天合规）；新泽西 FRC Balance LLC（The Food Kitchen）Hackensack 89 人、Atlantic City Linen Supply 67 人同日生效；叠加 BEST Crowd Management 伯明翰 716 人与 Acme Markets 122 人，仅上述数起即逾千人。JobBFF 同时列出 1 月至 2 月后续排期，包括 Boeing 华盛顿州 835 人（1/22）、The Westin Seattle 423 人（1/26）、The Children's Place 732 人（2/4）等。",
+      "source": "JobBFF / Layoff IQ / CaliforniaWarn",
+      "url": "https://jobbff.co/layoffs",
+      "date": "2027-01-02",
+      "tags": ["WARN", "1月2日生效", "Vons", "VCA", "多州集中", "零售与服务"]
+    },
+    {
+      "category": "行业观察",
+      "title": "2027 年 1 月美国近 1.8 万人计划裁员：波音 835、高通 442、亚马逊 94 居前，AI 归因裁员同比激增 160%",
+      "summary": "Economic Times 援引追踪机构 ailayoffs.org 与 Autumn 数据报道，雇主已为 2027 年 1 月提交 184 份裁员/关停通知、覆盖 17,961 名员工；Autumn 统计 13 州 234 份通知、21,086 人首裁日期落在 2027 年。名单包括 Boeing（835 人，1/22）、Qualcomm（442 人，1/12）、Amazon（加州 La Puente 94 人，1/31）、Ojai Valley Inn（593）、Wellpath（548）、Conagra Brands（442）、The Westin Seattle（423）、Owens & Minor 旗下 Avid Medical（419）；The Children's Place 预计跨两州裁 1,325 人居首。后续 2027 年排期还有 Cisco 182（1/19）、GoPro 25（2/12）、LinkedIn 70（7/12）、Foxconn 268（6/30），SAP 亦被传考虑裁 1 万人。背景数据：Challenger 统计 2026 年前 11 月美国雇主将 142,393 个计划裁员归因于 AI，同比 2025 年同期 54,694 增 160%；TrueUp 统计 2026 年全球科技业裁 227,400 人/807 起（约每日 625 人），Layoffs.fyi 则为 165,118 人/410 家，口径差异显著。",
+      "source": "Economic Times",
+      "url": "https://m.economictimes.com/news/international/world-news/from-qualcomm-to-amazon-thousands-of-us-workers-may-lose-jobs-in-january-2027-amid-ai-driven-layoffs/amp_articleshow/137176246.cms",
+      "date": "2027-01-02",
+      "tags": ["2027年1月", "17961人", "波音", "高通", "亚马逊", "AI裁员", "Challenger"]
+    },
+    {
+      "category": "行业观察",
+      "title": "Blind 匿名帖盛传谷歌、亚马逊、微软 1 月或再裁员，微软 Windows 部门部分团队传最高裁 50%（均未证实）",
+      "summary": "Free Press Journal、HRDay 报道，职场匿名论坛 Blind 近期多条帖子流传 2027 年 1 月科技大厂或启动新一轮裁员，涉及印度团队：一名自称谷歌员工的印度用户称公司内部 1 月中旬裁员传闻升温（谷歌云印度 11 月曾否认大范围裁员，但确认约 30 个岗位在重组中取消）；另一帖称亚马逊可能在 1 月最后两周再裁，西雅图与印度团队受冲击最大（亚马逊 12 月刚确认不足千人的减员，涉图书、Kindle、Amazon Business 与人力资源）；还有帖子称微软拟于 1 月重组 Windows + Devices 部门，数据智能、工程系统、Windows 客户端与体验、Windows 服务等团队部分裁员比例最高达 50%，并波及印度开发中心（IDC）。微软此前已向约 6 万员工开放自愿买断，并称买断不替代裁员。Blind 仅核验企业邮箱、不核实发帖内容，三家公司的相关传闻均未获官方证实，需谨慎对待。",
+      "source": "Free Press Journal / HRDay",
+      "url": "https://www.freepressjournal.in/tech/layoffs-in-january-google-amazon-microsoft-staff-brace-for-possible-job-cuts-next-month",
+      "date": "2027-01-02",
+      "tags": ["Blind", "谷歌", "亚马逊", "微软Windows", "传闻未证实", "印度团队"]
+    },
+    {
+      "category": "法规与权益",
+      "title": "英国解雇法 2027 年 1 月 1 日起生效改革：不公平解雇资格期由 2 年缩短至 6 个月",
+      "summary": "英国劳资关系咨询机构 Acas（Advisory, Conciliation and Arbitration Service）解雇指南更新显示，英国解雇相关法律自 2027 年 1 月 1 日起变更，其中不公平解雇（unfair dismissal）的资格期由原来的连续服务满 2 年缩短为满 6 个月，意味着更多工龄较短的员工在遭遇无正当理由或程序不当的解雇时将可提起劳动仲裁；而自动不公平解雇理由（如孕期/产假、弹性工作申请、工会活动、举报等）仍自入职第一天起即适用，不受资格期限制。雇主在裁员与解雇中需更注重正当理由与合规程序，此举与近期多国围绕 AI 替代裁员、程序合规的司法与立法趋严形成呼应。",
+      "source": "Acas",
+      "url": "http://acas.org.uk/guide-print/602",
+      "date": "2027-01-02",
+      "tags": ["英国", "解雇法改革", "6个月", "不公平解雇", "2027年1月1日"]
+    }
+  ]
+}
